@@ -1,0 +1,12 @@
+{
+  "name": "hoang-xyz-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QuantumOnyx event API decoder and proxy for Hoang.xyz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
