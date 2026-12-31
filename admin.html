@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoang.xyz Admin</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#e8edf7}
+    body{max-width:850px;margin:36px auto;padding:0 18px}
+    .panel{background:#141c30;border:1px solid #293650;border-radius:14px;padding:20px;margin:16px 0}
+    h1{margin-bottom:6px}p,.muted{color:#aab7cc}code,pre{overflow-wrap:anywhere;color:#9ed0ff}
+    button{background:#2878e7;color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:650}
+    input{background:#0b1020;border:1px solid #34445f;color:white;padding:10px;border-radius:8px;width:min(100%,340px)}
+    pre{white-space:pre-wrap;background:#090e1a;padding:14px;border-radius:9px;max-height:420px;overflow:auto}
+  </style>
+</head>
+<body>
+  <h1>Hoang.xyz Admin</h1>
+  <p class="muted">Bảng quản trị trạng thái API QuantumOnyx.</p>
+  <section class="panel">
+    <h2>Kiểm tra sự kiện</h2>
+    <p>Nhập event để kiểm tra dữ liệu đã giải mã.</p>
+    <input id="event" value="mirage" aria-label="Event name">
+    <button id="check">Kiểm tra</button>
+  </section>
+  <section class="panel">
+    <h2>Trạng thái hệ thống</h2>
+    <button id="status">Tải trạng thái</button>
+    <pre id="output">Chưa tải dữ liệu.</pre>
+  </section>
+  <script>
+    const output = document.getElementById('output');
+    document.getElementById('status').addEventListener('click', async () => {
+      const r = await fetch('/Admin/status');
+      output.textContent = JSON.stringify(await r.json(), null, 2);
+    });
+    document.getElementById('check').addEventListener('click', async () => {
+      const name = document.getElementById('event').value.trim();
+      const r = await fetch('/API/name=' + encodeURIComponent(name));
+      output.textContent = JSON.stringify(await r.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
